@@ -190,7 +190,8 @@ async function cleanupUnusedUploadedPhotos(photos, products) {
 
 app.get('/api/products', async (_req, res, next) => {
   try {
-    res.set('Cache-Control', 'no-store');
+    // Public catalogue data can be briefly cached by shared CDNs.
+    res.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
     res.json(await readProducts());
   } catch (error) {
     next(error);
@@ -199,7 +200,8 @@ app.get('/api/products', async (_req, res, next) => {
 
 app.get('/api/site-settings', async (_req, res, next) => {
   try {
-    res.set('Cache-Control', 'no-store');
+    // Public store settings can be briefly cached by shared CDNs.
+    res.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
     res.json(await readSiteSettings());
   } catch (error) {
     next(error);
